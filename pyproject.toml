@@ -1,0 +1,18 @@
+[project]
+name = "tomato-timer"
+version = "0.1.0"
+description = "Pomodoro timer with a tkinter GUI and popup notifications"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+tomato = "main:main"
+
+[tool.uv]
+package = true
+
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.21.0",
+]
