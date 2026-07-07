@@ -1,6 +1,6 @@
 import tkinter as tk
-from tkinter import ttk
 import winsound
+from tkinter import ttk
 
 
 class TomatoTimer:
@@ -27,49 +27,72 @@ class TomatoTimer:
         main = ttk.Frame(self.root, padding=20)
         main.grid(row=0, column=0)
 
-        ttk.Label(main, text="Tomato Timer",
-                  font=("Segoe UI", 18, "bold")).grid(row=0, column=0, columnspan=3, pady=(0, 15))
+        ttk.Label(main, text="Tomato Timer", font=("Segoe UI", 18, "bold")).grid(
+            row=0, column=0, columnspan=3, pady=(0, 15)
+        )
 
         self.time_var = tk.StringVar()
-        ttk.Label(main, textvariable=self.time_var,
-                  font=("Segoe UI", 48, "bold")).grid(row=1, column=0, columnspan=3, pady=10)
+        ttk.Label(main, textvariable=self.time_var, font=("Segoe UI", 48, "bold")).grid(
+            row=1, column=0, columnspan=3, pady=10
+        )
 
         self.status_var = tk.StringVar()
-        ttk.Label(main, textvariable=self.status_var,
-                  font=("Segoe UI", 12)).grid(row=2, column=0, columnspan=3, pady=(0, 15))
+        ttk.Label(main, textvariable=self.status_var, font=("Segoe UI", 12)).grid(
+            row=2, column=0, columnspan=3, pady=(0, 15)
+        )
 
         btn_frame = ttk.Frame(main)
         btn_frame.grid(row=3, column=0, columnspan=3, pady=(0, 20))
 
-        self.start_btn = ttk.Button(btn_frame, text="Start", command=self.start_timer, width=10)
+        self.start_btn = ttk.Button(
+            btn_frame, text="Start", command=self.start_timer, width=10
+        )
         self.start_btn.pack(side=tk.LEFT, padx=5)
 
-        self.pause_btn = ttk.Button(btn_frame, text="Pause", command=self.pause_timer, width=10)
+        self.pause_btn = ttk.Button(
+            btn_frame, text="Pause", command=self.pause_timer, width=10
+        )
         self.pause_btn.pack(side=tk.LEFT, padx=5)
         self.pause_btn.config(state=tk.DISABLED)
 
-        self.reset_btn = ttk.Button(btn_frame, text="Reset", command=self.reset_timer, width=10)
+        self.reset_btn = ttk.Button(
+            btn_frame, text="Reset", command=self.reset_timer, width=10
+        )
         self.reset_btn.pack(side=tk.LEFT, padx=5)
 
-        ttk.Separator(main, orient='horizontal').grid(row=4, column=0, columnspan=3,
-                                                      sticky='ew', pady=(0, 15))
+        ttk.Separator(main, orient="horizontal").grid(
+            row=4, column=0, columnspan=3, sticky="ew", pady=(0, 15)
+        )
 
-        ttk.Label(main, text="Settings",
-                  font=("Segoe UI", 12, "bold")).grid(row=5, column=0, columnspan=3, pady=(0, 10))
+        ttk.Label(main, text="Settings", font=("Segoe UI", 12, "bold")).grid(
+            row=5, column=0, columnspan=3, pady=(0, 10)
+        )
 
-        ttk.Label(main, text="Work (min):").grid(row=6, column=0, sticky='e', padx=(0, 5))
+        ttk.Label(main, text="Work (min):").grid(
+            row=6, column=0, sticky="e", padx=(0, 5)
+        )
         self.work_var = tk.IntVar(value=self.work_minutes)
-        ttk.Spinbox(main, from_=1, to=120, textvariable=self.work_var, width=5).grid(row=6, column=1, sticky='w')
+        ttk.Spinbox(main, from_=1, to=120, textvariable=self.work_var, width=5).grid(
+            row=6, column=1, sticky="w"
+        )
 
-        ttk.Label(main, text="Break (min):").grid(row=7, column=0, sticky='e', padx=(0, 5))
+        ttk.Label(main, text="Break (min):").grid(
+            row=7, column=0, sticky="e", padx=(0, 5)
+        )
         self.break_var = tk.IntVar(value=self.break_minutes)
-        ttk.Spinbox(main, from_=1, to=60, textvariable=self.break_var, width=5).grid(row=7, column=1, sticky='w')
+        ttk.Spinbox(main, from_=1, to=60, textvariable=self.break_var, width=5).grid(
+            row=7, column=1, sticky="w"
+        )
 
-        ttk.Label(main, text="Sessions:").grid(row=8, column=0, sticky='e', padx=(0, 5))
+        ttk.Label(main, text="Sessions:").grid(row=8, column=0, sticky="e", padx=(0, 5))
         self.sessions_var = tk.IntVar(value=self.total_sessions)
-        ttk.Spinbox(main, from_=1, to=99, textvariable=self.sessions_var, width=5).grid(row=8, column=1, sticky='w')
+        ttk.Spinbox(main, from_=1, to=99, textvariable=self.sessions_var, width=5).grid(
+            row=8, column=1, sticky="w"
+        )
 
-        self.apply_btn = ttk.Button(main, text="Apply Settings", command=self.apply_settings)
+        self.apply_btn = ttk.Button(
+            main, text="Apply Settings", command=self.apply_settings
+        )
         self.apply_btn.grid(row=9, column=0, columnspan=3, pady=(10, 0))
 
     def _update_display(self):
@@ -77,7 +100,9 @@ class TomatoTimer:
         secs = self.remaining_seconds % 60
         self.time_var.set(f"{mins:02d}:{secs:02d}")
         phase = "Work" if self.is_work_time else "Break"
-        self.status_var.set(f"{phase} \u2022 Session {self.current_session}/{self.total_sessions}")
+        self.status_var.set(
+            f"{phase} \u2022 Session {self.current_session}/{self.total_sessions}"
+        )
 
     def start_timer(self):
         if self.is_paused:
@@ -153,13 +178,14 @@ class TomatoTimer:
         popup = tk.Toplevel(self.root)
         popup.title("Timer Complete")
         popup.resizable(False, False)
-        popup.attributes('-topmost', True)
+        popup.attributes("-topmost", True)
         popup.grab_set()
 
         phase = self.is_work_time
         emoji = "Work" if phase else "Break"
-        ttk.Label(popup, text=f"{emoji} Complete!",
-                  font=("Segoe UI", 16, "bold")).pack(pady=(15, 5))
+        ttk.Label(popup, text=f"{emoji} Complete!", font=("Segoe UI", 16, "bold")).pack(
+            pady=(15, 5)
+        )
 
         msg = "Time for a break!" if self.is_work_time else "Back to work!"
         ttk.Label(popup, text=msg, font=("Segoe UI", 11)).pack(pady=(0, 15))
@@ -167,18 +193,21 @@ class TomatoTimer:
         is_done = self.current_session >= self.total_sessions and not self.is_work_time
 
         if is_done:
-            ttk.Label(popup, text="All sessions complete!",
-                      font=("Segoe UI", 11)).pack(pady=(0, 10))
-            ttk.Button(popup, text="Finish",
-                       command=lambda: self._finish(popup)).pack(pady=(0, 15))
+            ttk.Label(popup, text="All sessions complete!", font=("Segoe UI", 11)).pack(
+                pady=(0, 10)
+            )
+            ttk.Button(popup, text="Finish", command=lambda: self._finish(popup)).pack(
+                pady=(0, 15)
+            )
             popup.protocol("WM_DELETE_WINDOW", lambda: self._finish(popup))
         else:
             next_text = "Start Break" if self.is_work_time else "Start Work"
-            ttk.Button(popup, text=next_text,
-                       command=lambda: self._next(popup)).pack(pady=(0, 15))
+            ttk.Button(popup, text=next_text, command=lambda: self._next(popup)).pack(
+                pady=(0, 15)
+            )
             popup.protocol("WM_DELETE_WINDOW", lambda: self._next(popup))
 
-        self.root.eval(f'tk::PlaceWindow {popup} center')
+        self.root.eval(f"tk::PlaceWindow {popup} center")
 
     def _next(self, popup):
         popup.destroy()
