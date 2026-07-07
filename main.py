@@ -223,6 +223,7 @@ class TomatoTimer:
 
     def _finish(self, popup):
         popup.destroy()
+        self.root.lift()
         self.reset_timer()
         self.start_btn.config(state=tk.NORMAL)
 
